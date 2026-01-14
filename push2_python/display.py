@@ -5,7 +5,7 @@ import logging
 import time
 from .classes import AbstractPush2Section, function_call_interval_limit
 from .exceptions import Push2USBDeviceConfigurationError, Push2USBDeviceNotFound
-from .constants import ABLETON_VENDOR_ID, PUSH2_PRODUCT_ID, USB_TRANSFER_TIMEOUT, DISPLAY_FRAME_HEADER, \
+from .constants import ABLETON_VENDOR_ID, PUSH2_PRODUCT_ID, PUSH3_PRODUCT_ID, USB_TRANSFER_TIMEOUT, DISPLAY_FRAME_HEADER, \
     DISPLAY_BUFFER_SIZE, DISPLAY_FRAME_XOR_PATTERN, DISPLAY_N_LINES, DISPLAY_LINE_PIXELS, DISPLAY_LINE_FILLER_BYTES, \
     FRAME_FORMAT_BGR565, FRAME_FORMAT_RGB565, FRAME_FORMAT_RGB, PUSH2_RECONNECT_INTERVAL, ACTION_DISPLAY_CONNECTED, \
     ACTION_DISPLAY_DISCONNECTED
@@ -63,8 +63,12 @@ class Push2Display(AbstractPush2Section):
         """
         usb_device = None
         try:
+            # Try Push 3 first, then Push 2
             usb_device = usb.core.find(
-                idVendor=ABLETON_VENDOR_ID, idProduct=PUSH2_PRODUCT_ID)
+                idVendor=ABLETON_VENDOR_ID, idProduct=PUSH3_PRODUCT_ID)
+            if usb_device is None:
+                usb_device = usb.core.find(
+                    idVendor=ABLETON_VENDOR_ID, idProduct=PUSH2_PRODUCT_ID)
         except usb.core.NoBackendError:
             logging.error('No backend is available for pyusb. Please make sure \'libusb\' is installed in your system.')
 

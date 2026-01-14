@@ -15,6 +15,7 @@ from .buttons import Push2Buttons, get_individual_button_action_name
 from .encoders import Push2Encoders, get_individual_encoder_action_name
 from .touchstrip import Push2TouchStrip
 from .push2_map import push2_map
+from .push3_map import push3_map
 from .constants import is_push_midi_in_port_name, is_push_midi_out_port_name, PUSH2_MAP_FILE_PATH, ACTION_BUTTON_PRESSED, \
     ACTION_BUTTON_RELEASED, ACTION_TOUCHSTRIP_TOUCHED, ACTION_PAD_PRESSED, ACTION_PAD_RELEASED, ACTION_PAD_AFTERTOUCH, \
     ACTION_ENCODER_ROTATED, ACTION_ENCODER_TOUCHED, ACTION_ENCODER_RELEASED, PUSH2_RECONNECT_INTERVAL, ACTION_DISPLAY_CONNECTED, \
@@ -58,9 +59,9 @@ class Push2(object):
 
         self.use_user_midi_port = use_user_midi_port
 
-        # Load Push2 map from JSON file provided in Push2's interface doc
-        # https://github.com/Ableton/push-interface/blob/master/doc/Push2-map.json
-        self.push2_map = push2_map
+        # Load Push map - use Push 3 map (includes all Push 2 mappings plus Push 3 specific buttons)
+        # Push 3 map is a superset of Push 2 map, so it works for both Push 2 and Push 3
+        self.push2_map = push3_map
         
         # Init individual sections
         self.display = Push2Display(self)
